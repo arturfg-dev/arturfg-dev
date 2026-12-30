@@ -139,7 +139,7 @@ Há overrides restritos a dependências do SVGO para versões corrigidas de `css
 
 ## CI/CD e publicação
 
-O workflow [site.yml](.github/workflows/site.yml) executa instalação por lockfile, validações, build, PDFs, testes de navegador e Lighthouse. PRs não publicam. Push de `main` só publica o artefato `dist/` após todos os checks. Permissões de escrita estão restritas ao deploy, com OIDC e ambiente `github-pages`; Actions fixadas por SHA.
+O workflow [site.yml](.github/workflows/site.yml) executa instalação por lockfile, validações, build, PDFs, testes de navegador e Lighthouse. PRs não publicam. Push de `main` só publica o artefato `dist/` após todos os checks. Permissões de escrita estão restritas ao deploy, com OIDC e ambiente `github-pages`; Actions fixadas por SHA. A validação roda em `ubuntu-24.04-arm` e o deploy em `ubuntu-slim`, opções padrão gratuitas no repositório público. Validações antigas da mesma ref são canceladas por job, sem interromper um deploy já iniciado.
 
 O projeto usa `site: https://arturfg.dev` e base `/`, sem prefixo do repositório. O arquivo `CNAME` é dispensável no deploy por Actions; o domínio precisa estar configurado no painel do Pages.
 

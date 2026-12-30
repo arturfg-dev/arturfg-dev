@@ -31,7 +31,7 @@ Checks de PR não precisam de Pages habilitado: passos que dependem do serviço 
 - Permissão padrão e job de build: `contents: read`; nenhuma escrita em PR.
 - Job de deploy: `pages: write` e `id-token: write`; demais acessos apenas se necessários. OIDC do GitHub substitui credenciais estáticas.
 - Deploy declara `environment: github-pages` e usa a URL retornada pela action. Ambiente limitado à branch principal; eventuais proteções são configuradas pelo administrador.
-- Concorrência por workflow/ref; apenas PR cancela execução substituída, para não interromper deploy já iniciado em `main`. Deploy usa grupo único de produção sem interromper uma publicação já em curso.
+- Concorrência do job de validação por workflow/ref, cancelando validações substituídas inclusive em `main`. Deploy tem grupo independente `pages-production`, com `cancel-in-progress: false`: uma validação nova não interrompe publicação já iniciada. Não há lock global de workflow prendendo a versão nova atrás de uma execução antiga em fila.
 - PR de fork nunca acessa segredo ou executa job de publicação. Não usar interpolação de título/corpo de PR como comando shell.
 - Actions por SHA com comentário da versão revisada; atualizações por PR. SHAs verificados nos repositórios oficiais via `git ls-remote` em 30/12/2026.
 
@@ -113,4 +113,12 @@ Pages associado a `arturfg.dev`, com publicação por Actions e branch `main` pe
 
 A origem GitHub ainda retorna 404 enquanto o workflow aguarda execução. Não confundir DNS/TLS funcionais com website já publicado. O certificado nativo do Pages e seu `https_enforced` permanecem pendentes; o acesso público ao edge Cloudflare já apresenta certificado válido e mantém TLS estrito até a origem. Não reduzir para Flexible para contornar erro. Ver [CLOUDFLARE.md](CLOUDFLARE.md) para evidências, limites, custos e rollback.
 
-O runner foi fixado em `ubuntu-24.04`, opção padrão gratuita para repositórios públicos, para tornar o ambiente previsível e reexecutar a fila que ficou aguardando `ubuntu-latest`. Isso não garante a disponibilidade de capacidade do GitHub e não altera os gates de qualidade.
+## Seleção dos runners
+
+O job de validação usa `ubuntu-24.04-arm`, VM Linux ARM64 padrão com quatro CPUs e 16 GB de RAM. A troca sai da fila observada em `ubuntu-24.04` x64. Node, Sharp/libvips, Tailwind/Rolldown e o Chromium do Playwright têm suporte ARM64; o lockfile contém os pacotes nativos opcionais dessa arquitetura. Não há emulação nem uso de Chrome instalado no sistema.
+
+O job de deploy usa `ubuntu-slim`: container x64 de uma CPU, adequado às duas Actions JavaScript que apenas configuram Pages e solicitam o deploy do artefato já validado. Não instala navegador ou dependências nesse job, não usa Docker e tem timeout de 10 minutos, abaixo do limite de 15 minutos do slim. Artefatos estáticos podem ser gerados em ARM64 e publicados por um runner x64.
+
+Ambos são runners padrão gratuitos para este repositório público, sem provisionar larger runners ou infraestrutura própria. [Runners e gratuidade para repositórios públicos](https://docs.github.com/en/actions/reference/runners/github-hosted-runners). O suporte do navegador é descrito na [instalação do Playwright](https://playwright.dev/docs/intro).
+
+Trocar a label não comprova a causa da fila nem garante capacidade imediata. A primeira execução remota valida a compatibilidade completa e deve ser acompanhada no Actions. Todos os gates de conteúdo, lint, tipos, testes, PDF e Lighthouse permanecem obrigatórios antes da publicação.
