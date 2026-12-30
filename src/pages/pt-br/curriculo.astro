@@ -1,0 +1,7 @@
+---
+import ResumeLayout from '../../layouts/ResumeLayout.astro';
+import { getContent } from '../../utils/content';
+const content = await getContent('pt-br');
+---
+
+<ResumeLayout locale="pt-br" content={content} />

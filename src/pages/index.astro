@@ -1,0 +1,28 @@
+---
+import { getContent } from '../utils/content';
+const { profile } = await getContent('pt-br');
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="refresh" content="0;url=/pt-br/" />
+    <title>{profile.seoTitle}</title>
+    <meta name="description" content={profile.seoDescription} />
+    <link rel="canonical" href="https://arturfg.dev/pt-br/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body>
+    <main>
+      <h1>{profile.name}</h1>
+      <p>
+        <a href="/pt-br/">Continuar em português</a> ·{' '}
+        <a href="/en/" lang="en">
+          Continue in English
+        </a>
+      </p>
+    </main>
+  </body>
+</html>

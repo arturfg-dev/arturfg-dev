@@ -1,0 +1,341 @@
+---
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import SiteLayout from '../../layouts/SiteLayout.astro';
+import Header from '../../components/Header.astro';
+import Hero from '../../components/Hero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ExperienceTimeline from '../../components/ExperienceTimeline.astro';
+import Footer from '../../components/Footer.astro';
+import Icon from '../../components/Icon.astro';
+import { getContent, assetImage } from '../../utils/content';
+import { ui } from '../../i18n/ui';
+import { locales, type Locale } from '../../utils/schemas';
+import { formatMonth, formatCredentialDate } from '../../utils/dates';
+export function getStaticPaths() {
+  return locales.map((lang) => ({ params: { lang } }));
+}
+const locale = Astro.params.lang as Locale;
+const content = await getContent(locale);
+const { profile } = content;
+const t = ui(locale);
+---
+
+<SiteLayout locale={locale} profile={profile}>
+  <Header locale={locale} hasProjects={content.projects.length > 0} />
+  <main id="main">
+    <Hero locale={locale} content={content} />
+    <div class="hero-bottom container" aria-hidden="true">
+      <span>01 — AWS & DATA ENGINEERING</span>
+      <span class="hero-scroll">
+        {locale === 'pt-br' ? 'EXPLORE A TRAJETÓRIA' : 'EXPLORE THE JOURNEY'}
+        <span>↓</span>
+      </span>
+    </div>
+    <section
+      class="section container"
+      id="about"
+      data-section
+      aria-label={t.about}
+    >
+      <SectionHeading
+        number="01"
+        eyebrow={t.aboutEyebrow}
+        title={t.aboutTitle}
+      />
+      <div class="about-grid">
+        <div class="about-copy" data-reveal>
+          {profile.about.map((text) => (
+            <p>{text}</p>
+          ))}
+          <div class="language-list">
+            {profile.languages.map((language) => (
+              <span>
+                <strong>{language.name}</strong>
+                {language.level}
+              </span>
+            ))}
+          </div>
+        </div>
+        <aside class="about-aside" data-reveal>
+          <Icon name="platform" size={32} />
+          <h3>{t.aboutAside}</h3>
+          <p>{t.aboutFocus}</p>
+          <div class="aside-rule" aria-hidden="true">
+            <i></i>
+            <i></i>
+            <i></i>
+          </div>
+        </aside>
+      </div>
+    </section>
+    <section
+      class="section experience-section"
+      id="experience"
+      data-section
+      aria-label={t.experience}
+    >
+      <div class="container">
+        <SectionHeading
+          number="02"
+          eyebrow={t.experienceEyebrow}
+          title={t.experienceTitle}
+          description={t.experienceIntro}
+        />
+        <ExperienceTimeline locale={locale} content={content} />
+      </div>
+    </section>
+    <section
+      class="section container"
+      id="skills"
+      data-section
+      aria-label={t.skills}
+    >
+      <SectionHeading
+        number="03"
+        eyebrow={t.skillsEyebrow}
+        title={t.skillsTitle}
+        description={t.skillsIntro}
+      />
+      <div class="skills-grid">
+        {content.skills.map((skill, index) => (
+          <article class="skill-card" data-reveal>
+            <div class="skill-card-top">
+              <Icon name={skill.code} size={25} />
+              <span aria-hidden="true">0{index + 1}</span>
+            </div>
+            <h3>{skill.title}</h3>
+            <ul class="skill-items">
+              {skill.items.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+    <section class="section learning-section" aria-label={t.learningEyebrow}>
+      <div class="container">
+        <SectionHeading
+          number="04"
+          eyebrow={t.learningEyebrow}
+          title={t.learningTitle}
+        />
+        <div class="learning-grid">
+          <section id="education" aria-labelledby="education-title" data-reveal>
+            <h3 class="subsection-title" id="education-title">
+              <Icon name="book" />
+              {t.education}
+            </h3>
+            {content.education.map((entry) => (
+              <article class="education-card">
+                <p class="education-org">
+                  {content.org(entry.organization).name}
+                </p>
+                <h4>{entry.degree}</h4>
+                {entry.start && (
+                  <p>
+                    {formatMonth(entry.start, locale)}
+                    {entry.end && ` — ${formatMonth(entry.end, locale)}`}
+                  </p>
+                )}
+                {entry.completionStatus && <p>{entry.completionStatus}</p>}
+              </article>
+            ))}
+          </section>
+          <section
+            id="certifications"
+            aria-labelledby="certifications-title"
+            data-reveal
+          >
+            <h3 class="subsection-title" id="certifications-title">
+              <Icon name="badge" />
+              {t.certifications}
+            </h3>
+            <ul class="credentials-list">
+              {content.certifications.map((entry) => (
+                <li>
+                  <a href={entry.credentialUrl}>
+                    <div>
+                      {entry.badge && (
+                        <Image
+                          src={assetImage(entry.badge)}
+                          width={64}
+                          height={64}
+                          alt=""
+                          loading="lazy"
+                        />
+                      )}
+                      <span class="credential-type">
+                        {entry.kind === 'certification'
+                          ? t.certification
+                          : t.courseCredential}{' '}
+                        · {content.org(entry.issuer).name}
+                      </span>
+                      <h4>{entry.name}</h4>
+                      {entry.issued && (
+                        <span class="credential-type">
+                          {locale === 'pt-br' ? 'Emissão' : 'Issued'}:{' '}
+                          {formatCredentialDate(entry.issued, locale)}
+                        </span>
+                      )}
+                      {entry.expires && (
+                        <span class="credential-type">
+                          {locale === 'pt-br' ? 'Validade' : 'Expires'}:{' '}
+                          {formatCredentialDate(entry.expires, locale)}
+                        </span>
+                      )}
+                      <span class="credential-link">{t.credential}</span>
+                    </div>
+                    <Icon name="northeast" />
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </div>
+      </div>
+    </section>
+    {content.projects.length > 0 && (
+      <section
+        class="section container"
+        id="projects"
+        data-section
+        aria-label={t.projects}
+      >
+        <SectionHeading
+          number="05"
+          eyebrow={t.projectsEyebrow}
+          title={t.projectsTitle}
+        />
+        <div class="projects-grid">
+          {await Promise.all(
+            content.projects.map(async (entry) => {
+              const { Content } = await render(entry);
+              return (
+                <article class="project-card" data-reveal>
+                  {entry.data.image && (
+                    <Image
+                      src={assetImage(entry.data.image)}
+                      alt={entry.data.imageAlt!}
+                      width={600}
+                      height={360}
+                      loading="lazy"
+                    />
+                  )}
+                  <h3>{entry.data.name}</h3>
+                  <p>{entry.data.summary}</p>
+                  <p>{entry.data.problem}</p>
+                  <p>{entry.data.approach}</p>
+                  <Content />
+                  <ul class="tag-list">
+                    {entry.data.stack.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                  <div class="project-links">
+                    {entry.data.repository && (
+                      <a href={entry.data.repository}>{t.repository} ↗</a>
+                    )}
+                    {entry.data.demo && (
+                      <a href={entry.data.demo}>{t.demo} ↗</a>
+                    )}
+                  </div>
+                </article>
+              );
+            }),
+          )}
+        </div>
+      </section>
+    )}
+    <section
+      class="section contact-section container"
+      id="contact"
+      data-section
+      aria-labelledby="contact-title"
+    >
+      <div class="contact-copy" data-reveal>
+        <p class="eyebrow">
+          <span class="section-number">
+            {content.projects.length ? '06' : '05'}
+          </span>
+          {t.contactEyebrow}
+        </p>
+        <h2 id="contact-title">
+          {t.contactTitle.split('\n').map((line, i) => (
+            <>
+              {i > 0 && <br />}
+              {line}
+            </>
+          ))}
+        </h2>
+        <p>{t.contactText}</p>
+        <div class="contact-actions">
+          <a class="button button-primary" href={profile.linkedin}>
+            {t.contactCta}
+            <Icon name="northeast" size={18} />
+          </a>
+          <a class="text-link" href={profile.github}>
+            GitHub
+            <Icon name="northeast" size={16} />
+          </a>
+          {profile.contactEmail && (
+            <a class="text-link" href={`mailto:${profile.contactEmail}`}>
+              E-mail
+              <Icon name="northeast" size={16} />
+            </a>
+          )}
+        </div>
+      </div>
+      <div class="contact-graphic" aria-hidden="true">
+        <span>
+          ag<span class="accent">.</span>
+        </span>
+        <svg viewBox="0 0 280 200" fill="none">
+          <path
+            d="M0 40h100v100h180M0 140h45V40h235M160 0v200M230 0v200"
+            stroke="currentColor"
+          />
+          <circle cx="100" cy="40" r="6" fill="currentColor" />
+          <circle cx="160" cy="140" r="6" fill="currentColor" />
+        </svg>
+      </div>
+    </section>
+  </main>
+  <Footer locale={locale} name={profile.name} />
+</SiteLayout>
+<script>
+  const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if ('IntersectionObserver' in window) {
+    const reveals = new IntersectionObserver(
+      (entries, observer) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            if (!reduced.matches) entry.target.classList.add('reveal-enter');
+            observer.unobserve(entry.target);
+          }
+        }),
+      { threshold: 0.08 },
+    );
+    document
+      .querySelectorAll('[data-reveal]')
+      .forEach((element) => reveals.observe(element));
+    const sections = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          document
+            .querySelectorAll<HTMLAnchorElement>('[data-nav-link]')
+            .forEach((link) => {
+              if (link.hash === `#${entry.target.id}`)
+                link.setAttribute('aria-current', 'location');
+              else link.removeAttribute('aria-current');
+            });
+        }),
+      { rootMargin: '-15% 0px -55% 0px', threshold: 0 },
+    );
+    document
+      .querySelectorAll('[data-section]')
+      .forEach((element) => sections.observe(element));
+  }
+</script>

@@ -1,0 +1,66 @@
+{
+  "name": "arturfg-dev",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.24.0 <25",
+    "npm": "11.21.3"
+  },
+  "packageManager": "npm@11.21.3",
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "content:check": "node --experimental-strip-types scripts/content-check.ts",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "lint": "eslint .",
+    "check": "astro check && tsc --noEmit",
+    "test": "node --experimental-strip-types --test --test-isolation=none tests/unit/*.test.ts",
+    "build:site": "npm run content:check && node scripts/generate-social.mjs && astro build",
+    "build": "npm run build:site && npm run pdf && npm run artifacts:check",
+    "pdf": "node scripts/generate-pdfs.mjs",
+    "preview": "astro preview --host 127.0.0.1",
+    "test:e2e": "playwright test",
+    "artifacts:check": "node scripts/artifacts-check.mjs",
+    "audit:lighthouse": "node scripts/audit-lighthouse.mjs",
+    "validate": "npm run format:check && npm run lint && npm run check && npm test && npm run build && npm run test:e2e",
+    "links:external": "node scripts/external-links.mjs",
+    "predev": "node scripts/generate-social.mjs"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "8.2.1",
+    "@astrojs/sitemap": "3.7.8",
+    "@fontsource-variable/manrope": "6.0.0",
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.5.5",
+    "sharp": "0.35.6",
+    "tailwindcss": "4.3.5",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.19.5",
+    "chrome-launcher": "1.2.3",
+    "eslint": "10.17.0",
+    "eslint-plugin-astro": "3.2.3",
+    "gray-matter": "4.0.3",
+    "lighthouse": "13.9.1",
+    "parse5": "8.1.1",
+    "prettier": "3.10.3",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.79.0"
+  },
+  "overrides": {
+    "svgo": {
+      "css-what": "8.1.0",
+      "css-select": {
+        "css-what": "8.1.0",
+        "domutils": "4.1.2"
+      }
+    }
+  }
+}

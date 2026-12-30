@@ -1,0 +1,148 @@
+---
+import '../styles/global.css';
+import manrope from '../assets/fonts/manrope-latin.woff2?url';
+import { htmlLang, homePath, resumePath } from '../i18n/ui';
+import type { Locale } from '../utils/schemas';
+import type { SiteContent } from '../utils/content';
+interface Props {
+  locale: Locale;
+  profile: SiteContent['profile'];
+  resume?: boolean;
+}
+const { locale, profile, resume = false } = Astro.props;
+const canonical = new URL(
+  resume ? resumePath(locale) : homePath(locale),
+  Astro.site,
+);
+const otherLocale: Locale = locale === 'pt-br' ? 'en' : 'pt-br';
+const title = resume
+  ? `${profile.name} | ${locale === 'pt-br' ? 'Currículo' : 'Résumé'}`
+  : profile.seoTitle;
+const ogImage = new URL(`/og-${locale}.png`, Astro.site);
+const person = {
+  '@type': 'Person',
+  '@id': 'https://arturfg.dev/#person',
+  name: profile.name,
+  url: 'https://arturfg.dev',
+  jobTitle: profile.headline,
+  sameAs: [profile.github, profile.linkedin],
+};
+const structured = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    person,
+    {
+      '@type': 'WebSite',
+      '@id': 'https://arturfg.dev/#website',
+      name: profile.name,
+      url: 'https://arturfg.dev',
+      inLanguage: ['pt-BR', 'en'],
+    },
+    {
+      '@type': 'ProfilePage',
+      '@id': canonical.href,
+      url: canonical.href,
+      inLanguage: htmlLang(locale),
+      mainEntity: { '@id': person['@id'] },
+    },
+  ],
+};
+---
+
+<!doctype html>
+<html lang={htmlLang(locale)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="theme-color"
+      content="#F7F8FA"
+      media="(prefers-color-scheme: light)"
+    />
+    <meta
+      name="theme-color"
+      content="#10141C"
+      media="(prefers-color-scheme: dark)"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>{title}</title>
+    <meta name="description" content={profile.seoDescription} />
+    {resume && <meta name="robots" content="noindex,follow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={htmlLang(locale)} href={canonical} />
+    <link
+      rel="alternate"
+      hreflang={htmlLang(otherLocale)}
+      href={
+        new URL(
+          resume ? resumePath(otherLocale) : homePath(otherLocale),
+          Astro.site,
+        )
+      }
+    />
+    <link
+      rel="alternate"
+      hreflang="x-default"
+      href={
+        new URL(resume ? resumePath('pt-br') : homePath('pt-br'), Astro.site)
+      }
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href={manrope}
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <meta property="og:type" content="profile" />
+    <meta property="og:site_name" content="Artur Guimarães" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={profile.seoDescription} />
+    <meta property="og:url" content={canonical} />
+    <meta
+      property="og:locale"
+      content={locale === 'pt-br' ? 'pt_BR' : 'en_US'}
+    />
+    <meta
+      property="og:locale:alternate"
+      content={locale === 'pt-br' ? 'en_US' : 'pt_BR'}
+    />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content={`${profile.name} — ${profile.headline}`}
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={profile.seoDescription} />
+    <meta name="twitter:image" content={ogImage} />
+    <meta
+      name="twitter:image:alt"
+      content={`${profile.name} — ${profile.headline}`}
+    />
+    {!resume && (
+      <script
+        type="application/ld+json"
+        set:html={JSON.stringify(structured).replace(/</g, '\\u003c')}
+      />
+    )}
+    <script is:inline>
+      (() => {
+        try {
+          const theme = localStorage.getItem('theme');
+          if (theme === 'dark' || theme === 'light')
+            document.documentElement.dataset.theme = theme;
+        } catch {
+          /* System theme remains available. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

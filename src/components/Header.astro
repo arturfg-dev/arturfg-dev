@@ -1,0 +1,175 @@
+---
+import Icon from './Icon.astro';
+import { ui, homePath } from '../i18n/ui';
+import type { Locale } from '../utils/schemas';
+interface Props {
+  locale: Locale;
+  hasProjects: boolean;
+}
+const { locale, hasProjects } = Astro.props;
+const t = ui(locale);
+const sections = [
+  'about',
+  'experience',
+  'skills',
+  ...(hasProjects ? ['projects'] : []),
+  'contact',
+] as const;
+---
+
+<a class="skip-link" href="#main">
+  {t.skip}
+</a>
+<header class="site-header">
+  <div class="container header-inner">
+    <a
+      class="wordmark"
+      href={homePath(locale)}
+      aria-label="Artur Guimarães — Home"
+    >
+      ag<span class="brand-dot">.</span>
+    </a>
+    <nav
+      class="main-nav"
+      aria-label={
+        locale === 'pt-br' ? 'Navegação principal' : 'Main navigation'
+      }
+      id="main-navigation"
+      data-open="false"
+    >
+      {sections.map((section) => (
+        <a href={`#${section}`} data-nav-link>
+          {t[section as keyof typeof t]}
+        </a>
+      ))}
+    </nav>
+    <div class="header-controls">
+      <div class="language-control" aria-label={t.language}>
+        <a
+          href="/pt-br/"
+          lang="pt-BR"
+          hreflang="pt-BR"
+          aria-current={locale === 'pt-br' ? 'page' : undefined}
+          aria-label="Português brasileiro"
+          data-locale="pt-br"
+        >
+          PT
+        </a>
+        <span aria-hidden="true">/</span>
+        <a
+          href="/en/"
+          lang="en"
+          hreflang="en"
+          aria-current={locale === 'en' ? 'page' : undefined}
+          aria-label="English"
+          data-locale="en"
+        >
+          EN
+        </a>
+      </div>
+      <button
+        class="icon-button theme-toggle"
+        type="button"
+        data-theme-toggle
+        data-dark-label={t.theme}
+        data-light-label={t.lightTheme}
+        aria-label={t.theme}
+        aria-pressed="false"
+        hidden
+      >
+        <Icon name="sun" class="theme-sun" />
+        <Icon name="moon" class="theme-moon" />
+      </button>
+      <button
+        class="icon-button menu-toggle"
+        type="button"
+        aria-controls="main-navigation"
+        aria-expanded="false"
+        aria-label={t.menu}
+        data-menu-toggle
+        data-open-label={t.menu}
+        data-close-label={t.closeMenu}
+        hidden
+      >
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+</header>
+<script>
+  const themeButton = document.querySelector<HTMLButtonElement>(
+    '[data-theme-toggle]',
+  );
+  function syncThemeButton() {
+    const dark =
+      document.documentElement.dataset.theme === 'dark' ||
+      (!document.documentElement.dataset.theme &&
+        window.matchMedia('(prefers-color-scheme: dark)').matches);
+    themeButton?.setAttribute('aria-pressed', String(dark));
+    themeButton?.setAttribute(
+      'aria-label',
+      (dark ? themeButton.dataset.lightLabel : themeButton.dataset.darkLabel) ??
+        'Theme',
+    );
+  }
+  if (themeButton) {
+    themeButton.hidden = false;
+    syncThemeButton();
+    window
+      .matchMedia('(prefers-color-scheme: dark)')
+      .addEventListener('change', syncThemeButton);
+    themeButton.addEventListener('click', () => {
+      const theme =
+        themeButton.getAttribute('aria-pressed') === 'true' ? 'light' : 'dark';
+      document.documentElement.dataset.theme = theme;
+      try {
+        localStorage.setItem('theme', theme);
+      } catch {
+        /* Storage may be unavailable. */
+      }
+      syncThemeButton();
+    });
+  }
+  const menuButton =
+    document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const nav = document.querySelector<HTMLElement>('#main-navigation');
+  const setMenu = (open: boolean) => {
+    if (!nav || !menuButton) return;
+    nav.dataset.open = String(open);
+    menuButton.setAttribute('aria-expanded', String(open));
+    menuButton.setAttribute(
+      'aria-label',
+      (open ? menuButton.dataset.closeLabel : menuButton.dataset.openLabel) ??
+        'Menu',
+    );
+  };
+  if (menuButton && nav) {
+    menuButton.hidden = false;
+    document.documentElement.classList.add('enhanced-nav');
+    menuButton.addEventListener('click', () =>
+      setMenu(menuButton.getAttribute('aria-expanded') !== 'true'),
+    );
+    nav
+      .querySelectorAll('a')
+      .forEach((link) => link.addEventListener('click', () => setMenu(false)));
+    document.addEventListener('keydown', (event) => {
+      if (
+        event.key === 'Escape' &&
+        menuButton.getAttribute('aria-expanded') === 'true'
+      ) {
+        setMenu(false);
+        menuButton.focus();
+      }
+    });
+    window
+      .matchMedia('(min-width: 960px)')
+      .addEventListener('change', () => setMenu(false));
+  }
+  document
+    .querySelectorAll<HTMLAnchorElement>('[data-locale]')
+    .forEach((link) => {
+      link.addEventListener('click', () => {
+        link.hash = window.location.hash;
+      });
+    });
+</script>

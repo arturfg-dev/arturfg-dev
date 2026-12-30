@@ -1,0 +1,33 @@
+---
+import { ui } from '../i18n/ui';
+import type { Locale } from '../utils/schemas';
+interface Props {
+  locale: Locale;
+  name: string;
+}
+const { locale, name } = Astro.props;
+const t = ui(locale);
+---
+
+<footer class="site-footer container">
+  <div>
+    <a class="footer-name" href={`/${locale}/`}>
+      {name}
+      <span class="accent">.</span>
+    </a>
+    <p>{t.footer}</p>
+  </div>
+  <div class="footer-links">
+    <span>© {new Date().getFullYear()}</span>
+    <a href="https://github.com/arturfg-dev/arturfg-dev">
+      {t.source}
+      <span aria-hidden="true"> ↗</span>
+    </a>
+    <a href="/pt-br/" lang="pt-BR">
+      PT
+    </a>
+    <a href="/en/" lang="en">
+      EN
+    </a>
+  </div>
+</footer>

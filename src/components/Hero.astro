@@ -1,0 +1,113 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import type { SiteContent } from '../utils/content';
+import { assetImage } from '../utils/content';
+import { ui, pdfPath } from '../i18n/ui';
+import type { Locale } from '../utils/schemas';
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+const { locale, content } = Astro.props;
+const { profile } = content;
+const current = content.experiences.find((entry) => entry.status === 'current');
+const t = ui(locale);
+const [firstName, ...lastName] = profile.name.split(' ');
+---
+
+<section class="hero container" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="eyebrow hero-eyebrow">
+      <span class="tiny-line"></span>
+      {t.heroEyebrow}
+    </p>
+    <h1 id="hero-title">
+      {firstName}
+      <br />
+      {lastName.join(' ')}
+      <span class="accent">.</span>
+    </h1>
+    <p class="hero-title">{profile.headline}</p>
+    <p class="hero-description">{profile.summary}</p>
+    <div class="hero-actions">
+      <a class="button button-primary" href="#experience">
+        {t.heroCta}
+        <Icon name="arrow" size={18} />
+      </a>
+      <a class="button button-secondary" href="#contact">
+        {t.contact}
+        <Icon name="northeast" size={17} />
+      </a>
+    </div>
+    <div class="hero-meta">
+      <span>
+        <Icon name="pin" size={16} />
+        {profile.locationLabel}
+      </span>
+      <a href={pdfPath(locale)} download>
+        <Icon name="download" size={16} />
+        {t.pdf}
+      </a>
+    </div>
+    <div class="hero-socials">
+      <a href={profile.github}>
+        <Icon name="github" size={18} />
+        GitHub
+        <Icon name="northeast" size={12} />
+      </a>
+      <a href={profile.linkedin}>
+        <Icon name="linkedin" size={18} />
+        LinkedIn
+        <Icon name="northeast" size={12} />
+      </a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="portrait-grid" aria-hidden="true"></div>
+    <div class="portrait-frame">
+      <Picture
+        src={assetImage(profile.photo)}
+        formats={['avif']}
+        fallbackFormat="webp"
+        widths={[360, 540, 800]}
+        sizes="(max-width: 600px) 90vw, (max-width: 959px) 480px, 40vw"
+        alt={profile.photoAlt}
+        width={960}
+        height={1440}
+        loading="eager"
+        fetchpriority="high"
+        class="portrait"
+      />
+      <div class="portrait-caption">
+        <span class="portrait-caption-line"></span>
+        <span>{profile.specialty}</span>
+      </div>
+    </div>
+    <div class="visual-label visual-label-top" aria-hidden="true">
+      <span class="node-dot"></span>AWS <span class="label-divider">/</span>{' '}
+      DATA PLATFORMS
+    </div>
+    <div class="flow-mark" aria-hidden="true">
+      <svg viewBox="0 0 180 80" fill="none">
+        <path d="M5 60h50V20h60v40h60" stroke="currentColor" stroke-width="1" />
+        <circle cx="5" cy="60" r="4" fill="currentColor" />
+        <circle cx="55" cy="20" r="4" fill="currentColor" />
+        <circle cx="115" cy="60" r="4" fill="currentColor" />
+        <circle cx="175" cy="60" r="4" fill="currentColor" />
+      </svg>
+    </div>
+    {current && (
+      <div class="current-role">
+        <span class="status-dot" aria-hidden="true"></span>
+        <div>
+          <span class="role-label">
+            {t.current} · {content.org(current.organization).name}
+          </span>
+          <strong>{current.role}</strong>
+        </div>
+        <Icon name="northeast" size={19} />
+      </div>
+    )}
+  </div>
+</section>

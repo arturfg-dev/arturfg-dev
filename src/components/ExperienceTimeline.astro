@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { Image } from 'astro:assets';
+import { assetImage, type SiteContent } from '../utils/content';
+import type { Locale } from '../utils/schemas';
+import { ui } from '../i18n/ui';
+import { period } from '../utils/dates';
+interface Props {
+  locale: Locale;
+  content: SiteContent;
+}
+const { locale, content } = Astro.props;
+const t = ui(locale);
+---
+
+<ol class="timeline">
+  {content.experiences.map((entry) => {
+    const org = content.org(entry.organization);
+    return (
+      <li
+        class:list={[
+          'timeline-item',
+          { 'is-current': entry.status === 'current' },
+        ]}
+        data-reveal
+      >
+        <div class="timeline-date">
+          <span class="timeline-node" aria-hidden="true"></span>
+          <span>{period(entry, locale)}</span>
+          {entry.status === 'current' && (
+            <span class="current-badge">{t.current}</span>
+          )}
+        </div>
+        <article class="experience-card" aria-labelledby={`role-${entry.key}`}>
+          <div class="experience-top">
+            <div class="organization-mark" aria-hidden="true">
+              {org.logo ? (
+                <Image
+                  src={assetImage(org.logo)}
+                  width={64}
+                  height={48}
+                  alt=""
+                  loading="lazy"
+                />
+              ) : (
+                <span>{org.shortName}</span>
+              )}
+            </div>
+            <p class="organization-name">{org.name}</p>
+          </div>
+          <h3 id={`role-${entry.key}`}>{entry.role}</h3>
+          <p class="experience-meta">
+            {[
+              entry.location,
+              entry.workModel ? t[entry.workModel] : undefined,
+              entry.employmentType ? t[entry.employmentType] : undefined,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </p>
+          <p class="experience-summary">{entry.summary}</p>
+          {entry.status === 'current' ? (
+            <ul class="highlights">
+              {entry.highlights.map((item) => (
+                <li>{item}</li>
+              ))}
+            </ul>
+          ) : (
+            <details class="role-details">
+              <summary>
+                {t.responsibilities}
+                <Icon name="chevron" size={16} />
+              </summary>
+              <ul class="highlights">
+                {entry.highlights.map((item) => (
+                  <li>{item}</li>
+                ))}
+              </ul>
+            </details>
+          )}
+          <ul
+            class="tag-list"
+            aria-label={locale === 'pt-br' ? 'Tecnologias' : 'Technologies'}
+          >
+            {entry.technologies.map((item) => (
+              <li>{item}</li>
+            ))}
+          </ul>
+        </article>
+      </li>
+    );
+  })}
+</ol>
