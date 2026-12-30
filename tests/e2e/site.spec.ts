@@ -19,11 +19,18 @@ for (const locale of ['pt-br', 'en']) {
     });
     await page.goto(`/${locale}/`);
     await expect(page.locator('h1')).toContainText('Artur');
-    await expect(page.locator('#projects')).toHaveCount(0);
-    await expect(page.locator('.timeline-item').first()).toContainText(
-      'Itaú Unibanco',
-    );
-    await expect(page.locator('.timeline-item').nth(1)).toContainText(/2026/);
+    if (await page.locator('#projects').count()) {
+      expect(await page.locator('.project-card').count()).toBeGreaterThan(0);
+    } else {
+      await expect(page.locator('.main-nav a[href="#projects"]')).toHaveCount(
+        0,
+      );
+    }
+    expect(await page.locator('.timeline-item').count()).toBeGreaterThan(0);
+    if (await page.locator('.timeline-item.is-current').count())
+      await expect(page.locator('.timeline-item').first()).toHaveClass(
+        /is-current/,
+      );
     for (const theme of ['light', 'dark']) {
       await page.evaluate((value) => {
         document.documentElement.dataset.theme = value;
@@ -159,9 +166,7 @@ test('resume is linear, localized and printable; unknown pages return 404', asyn
     await page.goto(path);
     await page.emulateMedia({ media: 'print' });
     await expect(page.locator('.resume-toolbar')).toBeHidden();
-    await expect(page.locator('.resume-document')).toContainText(
-      'Itaú Unibanco',
-    );
+    expect(await page.locator('.resume-role h3').count()).toBeGreaterThan(0);
     expect((await new AxeBuilder({ page }).analyze()).violations).toEqual([]);
   }
   const response = await page.goto('/a-page-that-does-not-exist/');

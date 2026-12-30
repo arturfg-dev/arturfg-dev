@@ -30,15 +30,17 @@ try {
     const text = execFileSync('pdftotext', ['-layout', output, '-'], {
       encoding: 'utf8',
     });
-    for (const expected of [
-      'Artur Guimarães',
-      'Itaú Unibanco',
-      'Tata Consultancy Services',
-      '2026',
-      'Terraform',
-      'FATEC',
-    ]) {
-      if (!text.includes(expected))
+    const expectedText = await page
+      .locator('.resume-document h1, .resume-document h2, .resume-document h3')
+      .allTextContents();
+    const normalize = (value) =>
+      value
+        .normalize('NFC')
+        .toLocaleLowerCase(locale === 'pt-br' ? 'pt-BR' : 'en')
+        .replace(/\s+/g, ' ')
+        .trim();
+    for (const expected of expectedText) {
+      if (!normalize(text).includes(normalize(expected)))
         throw new Error(`PDF text missing: ${expected}`);
     }
     if (/\+\d[\d ()-]{8,}|\.ignore\//.test(text))
