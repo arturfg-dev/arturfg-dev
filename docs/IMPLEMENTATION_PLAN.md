@@ -1,6 +1,6 @@
 # Plano de implementação e aceite
 
-Status: planejamento aprovado pelo titular. Fases 1–4 implementadas e validadas localmente; fase 5 com checks automatizados concluídos e revisão por leitor de tela pendente; fase 6 depende da validação remota do pipeline e de configuração DNS/HTTPS. As validações e limitações estão em [QUALITY.md](QUALITY.md).
+Status: planejamento aprovado pelo titular. Fases 1–4 implementadas e validadas localmente; fase 5 com checks automatizados concluídos e revisão por leitor de tela pendente; fase 6 com DNS/proxy/TLS/WAF configurados; validação do deploy remoto ainda pendente. As validações e limitações estão em [QUALITY.md](QUALITY.md).
 
 ## Fase 0 — Descoberta e planejamento
 
@@ -118,6 +118,6 @@ Aceite:
 | 0    | Aprovada pelo titular                                                                                 |
 | 1–4  | Implementadas e validadas localmente                                                                  |
 | 5    | Automação e checks locais concluídos; leitor de tela pendente; execução remota acompanhada no Actions |
-| 6    | Pages existente verificado; DNS/HTTPS pendentes                                                       |
+| 6    | Cloudflare configurada e validada; conteúdo aguarda deploy GitHub                                     |
 
 Qualquer mudança de escopo que introduza backend, fornecedor pago, conteúdo inventado ou dependência substancial requer justificativa prévia. Não adicionar funcionalidades desse tipo para contornar limites de hospedagem estática.

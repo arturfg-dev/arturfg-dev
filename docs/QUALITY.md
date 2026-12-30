@@ -60,8 +60,8 @@ A consulta web inicial não conseguiu abrir as páginas individuais de credencia
 
 - API GitHub: repositório público e acesso administrativo verificados; Pages configurado como `workflow`, com `cname: arturfg.dev` e `https_enforced: false`.
 - Ambiente `github-pages` permite a branch `main`. Workflow fixado por SHA; o resultado de cada execução remota pode ser consultado em [GitHub Actions](https://github.com/arturfg-dev/arturfg-dev/actions/workflows/site.yml).
-- DNS: nameservers da Cloudflare; apex sem resposta A, `www` com NXDOMAIN e desafio TXT sem resposta. É necessário configurar os registros e concluir HTTPS. Não há acesso estabelecido ao provedor DNS nesta sessão.
-- A entrega inclui envio do código e publicação condicionada aos checks pelo Actions. Não foram alterados DNS ou configurações administrativas do domínio. A disponibilidade no domínio só pode ser confirmada após os ajustes externos; instruções em `DEPLOYMENT.md`.
+- Cloudflare configurada via CLI no plano Free: CNAME proxied no apex e em `www`, Full (strict), Always Use HTTPS, TLS mínimo 1.2, WAF RU/VN e redirect canônico. Certificado Universal SSL ativo e TLS público verificado. Os seis registros DNS fora do apontamento do site foram preservados.
+- Trace Cloudflare: RU/VN bloqueados (403); Brasil e ACME não bloqueados pela regra (200 no simulador, sem consultar origem). HTTP → HTTPS (301) e www → apex (308) verificados com curl, preservando caminho/query. O conteúdo real ainda responde 404 na origem GitHub enquanto o workflow aguarda runner. Isso não é um teste de publicação bem-sucedida. Detalhes em `CLOUDFLARE.md`.
 - Logos corporativos, logo da Fatec e badges sem condições de uso estabelecidas foram omitidos. Nomes das instituições e links continuam disponíveis.
 - Formação sem período/situação confirmados; credenciais sem datas/status; nenhum projeto público documentado. Essas lacunas são omitidas sem conteúdo fictício.
 - Teste com leitor de tela em sessão interativa, revisão humana independente de contraste/zoom e teste em hardware móvel físico não foram concluídos. Axe, teclado e Lighthouse são evidências complementares; não certificam WCAG 2.2 AA.

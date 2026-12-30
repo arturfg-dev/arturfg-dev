@@ -2,7 +2,7 @@
 
 Website profissional de **Artur Guimarães**, Engenheiro de Dados no Itaú Unibanco. Conteúdo em português e inglês, temas claro/escuro, currículo em PDF e publicação estática preparada para GitHub Pages.
 
-Implementação concluída e validada localmente. O Pages existente usa Actions e já tem `arturfg.dev` associado; a ativação pública ainda depende dos registros DNS e de HTTPS. Estado e evidências em [QUALITY.md](docs/QUALITY.md); configuração em [DEPLOYMENT.md](docs/DEPLOYMENT.md).
+Implementação concluída e validada localmente. O Pages existente usa Actions e já tem `arturfg.dev` associado; a Cloudflare já está configurada com DNS, proxy, HTTPS e bloqueio geográfico gratuito; a publicação do conteúdo aguarda o deploy do GitHub. Estado e evidências em [QUALITY.md](docs/QUALITY.md); configuração em [DEPLOYMENT.md](docs/DEPLOYMENT.md).
 
 ## Stack e decisões
 
@@ -143,19 +143,20 @@ O workflow [site.yml](.github/workflows/site.yml) executa instalação por lockf
 
 O projeto usa `site: https://arturfg.dev` e base `/`, sem prefixo do repositório. O arquivo `CNAME` é dispensável no deploy por Actions; o domínio precisa estar configurado no painel do Pages.
 
-O ambiente existente já permite a branch `main`. Ainda é necessário configurar no Cloudflare os registros do apex e `www`, verificar a propriedade via TXT e ativar HTTPS após emissão do certificado. O procedimento completo, IPs oficiais, diagnóstico observado e rollback estão em [DEPLOYMENT.md](docs/DEPLOYMENT.md). Não alterar MX ou registros de outros serviços.
+O ambiente existente permite a branch `main`. DNS e proxy Cloudflare já apontam apex e `www` para o Pages; HTTPS no edge, Full (strict), TLS mínimo 1.2 e regra WAF RU/VN estão configurados no plano gratuito. A origem ainda depende do primeiro deploy; certificado nativo do Pages e verificação de propriedade da conta devem ser acompanhados. A política declarativa, os testes e o rollback estão em [CLOUDFLARE.md](docs/CLOUDFLARE.md) e [DEPLOYMENT.md](docs/DEPLOYMENT.md). Os registros de e-mail foram preservados.
 
 Hospedagem compatível com o GitHub Pages gratuito para repositório público; renovação do domínio é separada. Nenhum segredo de cloud ou credencial estática é exigido.
 
 ## Documentação do produto
 
-| Documento                                               | Finalidade                                      |
-| ------------------------------------------------------- | ----------------------------------------------- |
-| [PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) | Requisitos, conteúdo fundamentado e pendências  |
-| [ARCHITECTURE.md](docs/ARCHITECTURE.md)                 | Stack, alternativas, fluxos, rotas e decisões   |
-| [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)               | Design, temas, tipografia e movimento           |
-| [CONTENT_MODEL.md](docs/CONTENT_MODEL.md)               | Schemas, idiomas, relacionamentos e exemplos    |
-| [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)   | Fases e critérios de aceite                     |
-| [DEPLOYMENT.md](docs/DEPLOYMENT.md)                     | Pipeline, DNS, domínio, HTTPS e recuperação     |
-| [ASSETS.md](docs/ASSETS.md)                             | Origem, direitos e preparação de recursos       |
-| [QUALITY.md](docs/QUALITY.md)                           | Evidências de validação e limitações conhecidas |
+| Documento                                               | Finalidade                                       |
+| ------------------------------------------------------- | ------------------------------------------------ |
+| [PRODUCT_REQUIREMENTS.md](docs/PRODUCT_REQUIREMENTS.md) | Requisitos, conteúdo fundamentado e pendências   |
+| [ARCHITECTURE.md](docs/ARCHITECTURE.md)                 | Stack, alternativas, fluxos, rotas e decisões    |
+| [DESIGN_SYSTEM.md](docs/DESIGN_SYSTEM.md)               | Design, temas, tipografia e movimento            |
+| [CONTENT_MODEL.md](docs/CONTENT_MODEL.md)               | Schemas, idiomas, relacionamentos e exemplos     |
+| [IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md)   | Fases e critérios de aceite                      |
+| [DEPLOYMENT.md](docs/DEPLOYMENT.md)                     | Pipeline, DNS, domínio, HTTPS e recuperação      |
+| [ASSETS.md](docs/ASSETS.md)                             | Origem, direitos e preparação de recursos        |
+| [CLOUDFLARE.md](docs/CLOUDFLARE.md)                     | Configuração gratuita, testes e rollback do edge |
+| [QUALITY.md](docs/QUALITY.md)                           | Evidências de validação e limitações conhecidas  |

@@ -1,6 +1,6 @@
 # CI/CD, GitHub Pages e domínio
 
-Status: workflow implementado em `.github/workflows/site.yml`; referências e consultas somente leitura em 30/12/2026. DNS/HTTPS ainda pendentes; nenhuma configuração administrativa foi alterada.
+Status: workflow implementado e Cloudflare configurada pela CLI em 30/12/2026, com autorização do titular. DNS, proxy, TLS estrito e regras gratuitas ativos; publicação do conteúdo ainda depende do primeiro deploy no GitHub. Detalhes em [CLOUDFLARE.md](CLOUDFLARE.md).
 
 ## Premissas
 
@@ -50,11 +50,11 @@ Responsável: administrador do repositório e titular da conta/domínio. Estes p
 
 A documentação recomenda verificar propriedade antes de associar o domínio. Com deploy por Actions, o arquivo `CNAME` não é exigido e é ignorado pelo serviço: a configuração administrativa é a fonte efetiva. Não será criado arquivo apenas para sugerir configuração inexistente. [Domínio personalizado](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
 
-## DNS no provedor do domínio
+## Referência de DNS no provedor do domínio
 
 Responsável: titular/provedor DNS. Exportar ou registrar os registros existentes antes de alterar. Preservar MX, TXT de email e serviços alheios ao site.
 
-Proposta com registros A no apex; valores confirmados na documentação oficial na data de consulta:
+Referência alternativa com registros A no apex; valores confirmados na documentação oficial na data de consulta. A configuração efetivamente aplicada utiliza CNAME com flattening no apex, conforme `CLOUDFLARE.md`:
 
 | Tipo  | Nome/host                       | Valor                                               |
 | ----- | ------------------------------- | --------------------------------------------------- |
@@ -109,4 +109,8 @@ Não reverter DNS para contornar falha de JavaScript ou CSS. Falhas de DNS/certi
 
 ## Conclusão operacional desta etapa
 
-Consulta somente leitura confirmou Pages com `build_type: workflow`, domínio `arturfg.dev` e `https_enforced: false`. O ambiente `github-pages` permite a branch `main`. DNS público observado: apex sem resposta A, `www` com NXDOMAIN e TXT de verificação sem resposta; nameservers Cloudflare (`coraline.ns.cloudflare.com`, `roman.ns.cloudflare.com`). A hospedagem pública no domínio não está pronta. O workflow e o artefato estão implementados; configurar os registros no Cloudflare e habilitar HTTPS após provisionamento. Não há acesso DNS estabelecido nesta sessão.
+Pages associado a `arturfg.dev`, com publicação por Actions e branch `main` permitida. A Cloudflare foi configurada pela CLI no plano Free Website (preço zero), com CNAME proxied no apex e em `www`, TLS Full (strict), HTTPS obrigatório no edge e TLS mínimo 1.2. O redirecionamento `www` → apex preserva caminho e query. A regra WAF para RU/VN foi validada por Trace, com exceções de bots verificados e ACME. Registros de e-mail e validação foram preservados.
+
+A origem GitHub ainda retorna 404 enquanto o workflow aguarda execução. Não confundir DNS/TLS funcionais com website já publicado. O certificado nativo do Pages e seu `https_enforced` permanecem pendentes; o acesso público ao edge Cloudflare já apresenta certificado válido e mantém TLS estrito até a origem. Não reduzir para Flexible para contornar erro. Ver [CLOUDFLARE.md](CLOUDFLARE.md) para evidências, limites, custos e rollback.
+
+O runner foi fixado em `ubuntu-24.04`, opção padrão gratuita para repositórios públicos, para tornar o ambiente previsível e reexecutar a fila que ficou aguardando `ubuntu-latest`. Isso não garante a disponibilidade de capacidade do GitHub e não altera os gates de qualidade.

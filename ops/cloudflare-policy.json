@@ -1,0 +1,48 @@
+{
+  "zone": "arturfg.dev",
+  "requiredPlan": "free",
+  "dns": [
+    {
+      "type": "CNAME",
+      "name": "arturfg.dev",
+      "content": "arturfg-dev.github.io",
+      "proxied": true,
+      "ttl": 1
+    },
+    {
+      "type": "CNAME",
+      "name": "www.arturfg.dev",
+      "content": "arturfg-dev.github.io",
+      "proxied": true,
+      "ttl": 1
+    }
+  ],
+  "settings": {
+    "ssl": "strict",
+    "always_use_https": "on",
+    "min_tls_version": "1.2"
+  },
+  "customFirewallRule": {
+    "ref": "portfolio_geo_block_ru_vn",
+    "description": "Portfolio: block RU/VN; preserve verified bots and ACME",
+    "enabled": true,
+    "expression": "(http.host in {\"arturfg.dev\" \"www.arturfg.dev\"} and ip.src.country in {\"RU\" \"VN\"} and not cf.client.bot and not starts_with(http.request.uri.path, \"/.well-known/acme-challenge/\"))",
+    "action": "block"
+  },
+  "canonicalRedirectRule": {
+    "ref": "portfolio_www_to_apex",
+    "description": "Redirect www to canonical HTTPS host, preserving path and query",
+    "enabled": true,
+    "expression": "(http.host eq \"www.arturfg.dev\")",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "preserve_query_string": true,
+        "status_code": 308,
+        "target_url": {
+          "expression": "concat(\"https://arturfg.dev\", http.request.uri.path)"
+        }
+      }
+    }
+  }
+}

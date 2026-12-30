@@ -1,6 +1,6 @@
 # Requisitos do produto
 
-Status: planejamento aprovado e implementação concluída em 30/12/2026. Validação local registrada em `QUALITY.md`; ativação do domínio depende de DNS/HTTPS.
+Status: planejamento aprovado e implementação concluída em 30/12/2026. Validação local registrada em `QUALITY.md`; Cloudflare configurada; publicação do conteúdo depende do deploy do GitHub.
 
 ## Objetivo e público
 
@@ -106,7 +106,7 @@ Navegação principal compacta: Sobre, Experiência, Competências, Contato. For
 | P05 | Disponibilidade pública de detalhes e métrica TCS/J&J                         | Usar síntese técnica de alto nível; omitir métrica e detalhes internos | Não bloqueia lançamento com texto reduzido                  |
 | P06 | Procedência e condições de uso dos logotipos; logo da Fatec e badges ausentes | Nome textual da instituição quando imagem não liberada                 | Não bloqueia experiência funcional; ver `ASSETS.md`         |
 | P07 | E-mail a ser publicado, se desejado                                           | Usar GitHub e LinkedIn; sem telefone                                   | Não bloqueia contato                                        |
-| P08 | Configuração administrativa do Pages, DNS e HTTPS                             | Apenas documentação; não presumir acesso                               | Bloqueia comprovação de publicação no domínio               |
+| P08 | Publicação do Pages e certificado nativo                                      | DNS/proxy/TLS/WAF Cloudflare configurados pela CLI; workflow em fila   | Disponibilidade do conteúdo ainda não confirmada            |
 | P09 | Projetos divulgáveis                                                          | Coleção vazia e seção oculta                                           | Não bloqueia lançamento                                     |
 
 As pendências são acompanhadas nesta tabela. P01 e P02 foram resolvidas pelo titular; as demais possuem tratamentos definidos. Os critérios por fase e a distinção entre validação local e publicação estão em [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
