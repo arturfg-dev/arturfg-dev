@@ -14,7 +14,7 @@ Implementação concluída e validada localmente. O Pages existente usa Actions 
 - Playwright, axe, Lighthouse e ferramentas PDF apenas em desenvolvimento/CI.
 - Node 24.24.0, npm 11.21.3 e `package-lock.json`; instalação por `npm ci`.
 
-Astro foi escolhido pelo HTML estático, pelo conteúdo tipado e pela pequena carga no cliente. Não há necessidade de SPA, servidor, CMS externo, analytics ou infraestrutura paga. A licença e procedência dos recursos estão em [ASSETS.md](docs/ASSETS.md). Logos e badges com uso ainda não estabelecido foram substituídos por identificação textual.
+Astro foi escolhido pelo HTML estático, pelo conteúdo tipado e pela pequena carga no cliente. Não há necessidade de SPA, servidor, CMS externo, analytics ou infraestrutura paga. A licença e procedência dos recursos estão em [ASSETS.md](docs/ASSETS.md). A timeline utiliza os quatro logotipos corporativos fornecidos pelo titular, associados pelos arquivos de organizações. Logo da Fatec e badges ainda não fornecidos permanecem com identificação textual.
 
 ## Pré-requisitos e instalação
 

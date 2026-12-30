@@ -48,7 +48,7 @@ Três execuções por idioma e dispositivo, com configurações mobile/desktop d
 
 Relatórios completos e cada amostra: `reports/lighthouse/`; resumo em `reports/lighthouse/summary.json`. São gerados novamente no CI e guardados como artefatos de diagnóstico por sete dias, sem publicação no website. Os números são medições locais, não garantias sobre a futura hospedagem ou dispositivos reais.
 
-Orçamentos aferidos por home: aproximadamente **1,1 KiB de JavaScript gzip** (incluindo inline) e **6,6 KiB de CSS gzip**. O retrato de origem pública tem 109.716 bytes, sem EXIF/XMP; variantes servidas são menores. A fonte WOFF2 local e os assets ficam dentro dos limites do produto. A transferência inicial medida ficou abaixo de 100 KiB nos relatórios locais; consultar o relatório de cada execução para LCP/CLS e bytes exatos. INP real de campo não foi medido.
+Orçamentos aferidos por home: aproximadamente **1,1 KiB de JavaScript gzip** (incluindo inline) e **6,7 KiB de CSS gzip**. O retrato de origem pública tem 109.716 bytes, sem EXIF/XMP; variantes servidas são menores. A fonte WOFF2 local e os assets ficam dentro dos limites do produto. A transferência inicial medida ficou abaixo de 100 KiB nos relatórios locais; consultar o relatório de cada execução para LCP/CLS e bytes exatos. INP real de campo não foi medido.
 
 ## Links externos e credenciais
 
@@ -62,10 +62,14 @@ A consulta web inicial não conseguiu abrir as páginas individuais de credencia
 - Ambiente `github-pages` permite a branch `main`. Workflow fixado por SHA; o resultado de cada execução remota pode ser consultado em [GitHub Actions](https://github.com/arturfg-dev/arturfg-dev/actions/workflows/site.yml).
 - Cloudflare configurada via CLI no plano Free: CNAME proxied no apex e em `www`, Full (strict), Always Use HTTPS, TLS mínimo 1.2, WAF RU/VN e redirect canônico. Certificado Universal SSL ativo e TLS público verificado. Os seis registros DNS fora do apontamento do site foram preservados.
 - Trace Cloudflare: RU/VN bloqueados (403); Brasil e ACME não bloqueados pela regra (200 no simulador, sem consultar origem). HTTP → HTTPS (301) e www → apex (308) verificados com curl, preservando caminho/query. O conteúdo real ainda responde 404 na origem GitHub enquanto o workflow aguarda runner. Isso não é um teste de publicação bem-sucedida. Detalhes em `CLOUDFLARE.md`.
-- Logos corporativos, logo da Fatec e badges sem condições de uso estabelecidas foram omitidos. Nomes das instituições e links continuam disponíveis.
+- Logotipos de Itaú, Johnson & Johnson, Compass UOL e TCS fornecidos pelo titular foram integrados à timeline. Logo da Fatec e badges continuam opcionais e omitidos. Procedência e transformações em `ASSETS.md`.
 - Formação sem período/situação confirmados; credenciais sem datas/status; nenhum projeto público documentado. Essas lacunas são omitidas sem conteúdo fictício.
 - Teste com leitor de tela em sessão interativa, revisão humana independente de contraste/zoom e teste em hardware móvel físico não foram concluídos. Axe, teclado e Lighthouse são evidências complementares; não certificam WCAG 2.2 AA.
 
 ## Revisão final
 
 Instalação limpa e `npm run validate` aprovados em uma cópia temporária somente com fontes públicas, lockfile e documentação, sem `.ignore/`, `.git/` ou dependências previamente instaladas. `npm ci --offline` usou o cache npm para instalar as dependências bloqueadas; o build gerou HTML, imagens e PDFs, e os sete testes unitários e 12 testes de navegador passaram. Isso confirma que os originais privados não são necessários para reproduzir o projeto. A cópia temporária não foi publicada.
+
+## Verificação dos logotipos corporativos
+
+Quatro imagens conferidas por navegador em desktop e mobile, nos temas claro e escuro: carregamento concluído, proporções intrínsecas preservadas e fundo branco consistente. Os 12 cenários E2E, axe, tipos, lint, build, PDFs e validação de artefatos passaram após a integração. SVGs permanecem vetoriais e PNGs fornecidos foram convertidos para WebP lossless; nenhum original privado entrou no build.

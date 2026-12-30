@@ -97,17 +97,17 @@ Navegação principal compacta: Sobre, Experiência, Competências, Contato. For
 
 ## Pendências e decisões de conteúdo
 
-| ID  | Pendência                                                                     | Regra enquanto pendente                                                | Impacto                                                     |
-| --- | ----------------------------------------------------------------------------- | ---------------------------------------------------------------------- | ----------------------------------------------------------- |
-| P01 | Aprovação do planejamento                                                     | Resolvida: aprovação explícita do titular                              | Implementação autorizada                                    |
-| P02 | Cronologia Itaú/TCS                                                           | Resolvida: TCS jan.–out. 2026; Itaú nov. 2026–atual                    | Aplicada em PT-BR, EN e PDFs                                |
-| P03 | Período e situação da formação                                                | Omitir campos desconhecidos                                            | Não bloqueia lançamento                                     |
-| P04 | Emissão, validade, emissor exato e situação das credenciais                   | Links como fornecidos; sem selo de validade ativa                      | Não bloqueia estrutura; verificar antes de afirmar validade |
-| P05 | Disponibilidade pública de detalhes e métrica TCS/J&J                         | Usar síntese técnica de alto nível; omitir métrica e detalhes internos | Não bloqueia lançamento com texto reduzido                  |
-| P06 | Procedência e condições de uso dos logotipos; logo da Fatec e badges ausentes | Nome textual da instituição quando imagem não liberada                 | Não bloqueia experiência funcional; ver `ASSETS.md`         |
-| P07 | E-mail a ser publicado                                                        | Resolvida: professional@arturfg.dev, informado pelo titular            | Publicado em PT-BR, EN e currículo                          |
-| P08 | Publicação do Pages e certificado nativo                                      | DNS/proxy/TLS/WAF Cloudflare configurados pela CLI; workflow em fila   | Disponibilidade do conteúdo ainda não confirmada            |
-| P09 | Projetos divulgáveis                                                          | Coleção vazia e seção oculta                                           | Não bloqueia lançamento                                     |
+| ID  | Pendência                                                   | Regra enquanto pendente                                                                           | Impacto                                                     |
+| --- | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------- |
+| P01 | Aprovação do planejamento                                   | Resolvida: aprovação explícita do titular                                                         | Implementação autorizada                                    |
+| P02 | Cronologia Itaú/TCS                                         | Resolvida: TCS jan.–out. 2026; Itaú nov. 2026–atual                                               | Aplicada em PT-BR, EN e PDFs                                |
+| P03 | Período e situação da formação                              | Omitir campos desconhecidos                                                                       | Não bloqueia lançamento                                     |
+| P04 | Emissão, validade, emissor exato e situação das credenciais | Links como fornecidos; sem selo de validade ativa                                                 | Não bloqueia estrutura; verificar antes de afirmar validade |
+| P05 | Disponibilidade pública de detalhes e métrica TCS/J&J       | Usar síntese técnica de alto nível; omitir métrica e detalhes internos                            | Não bloqueia lançamento com texto reduzido                  |
+| P06 | Logo da Fatec e badges opcionais                            | Quatro logos corporativos fornecidos pelo titular integrados; demais imagens permanecem opcionais | Não bloqueia lançamento; ver `ASSETS.md`                    |
+| P07 | E-mail a ser publicado                                      | Resolvida: professional@arturfg.dev, informado pelo titular                                       | Publicado em PT-BR, EN e currículo                          |
+| P08 | Publicação do Pages e certificado nativo                    | DNS/proxy/TLS/WAF Cloudflare configurados pela CLI; workflow em fila                              | Disponibilidade do conteúdo ainda não confirmada            |
+| P09 | Projetos divulgáveis                                        | Coleção vazia e seção oculta                                                                      | Não bloqueia lançamento                                     |
 
 As pendências são acompanhadas nesta tabela. P01 e P02 foram resolvidas pelo titular; as demais possuem tratamentos definidos. Os critérios por fase e a distinção entre validação local e publicação estão em [IMPLEMENTATION_PLAN.md](IMPLEMENTATION_PLAN.md).
 

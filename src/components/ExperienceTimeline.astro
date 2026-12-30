@@ -1,6 +1,5 @@
 ---
 import Icon from './Icon.astro';
-import { Image } from 'astro:assets';
 import { assetImage, type SiteContent } from '../utils/content';
 import type { Locale } from '../utils/schemas';
 import { ui } from '../i18n/ui';
@@ -16,6 +15,11 @@ const t = ui(locale);
 <ol class="timeline">
   {content.experiences.map((entry) => {
     const org = content.org(entry.organization);
+    const logo = org.logo ? assetImage(org.logo) : undefined;
+    const wideLogo = logo ? logo.width / logo.height > 1.6 : false;
+    const logoScale = logo
+      ? Math.min((wideLogo ? 112 : 48) / logo.width, 48 / logo.height)
+      : 1;
     return (
       <li
         class:list={[
@@ -33,14 +37,24 @@ const t = ui(locale);
         </div>
         <article class="experience-card" aria-labelledby={`role-${entry.key}`}>
           <div class="experience-top">
-            <div class="organization-mark" aria-hidden="true">
-              {org.logo ? (
-                <Image
-                  src={assetImage(org.logo)}
-                  width={64}
-                  height={48}
+            <div
+              class:list={[
+                'organization-mark',
+                {
+                  'organization-mark--logo': logo,
+                  'organization-mark--wide': wideLogo,
+                },
+              ]}
+              aria-hidden="true"
+            >
+              {logo ? (
+                <img
+                  src={logo.src}
+                  width={Math.round(logo.width * logoScale)}
+                  height={Math.round(logo.height * logoScale)}
                   alt=""
                   loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <span>{org.shortName}</span>
