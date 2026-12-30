@@ -21,6 +21,7 @@ about:
 locationLabel: 'São Paulo, Brasil'
 github: 'https://github.com/arturfg-dev'
 linkedin: 'https://linkedin.com/in/arturguimaraes'
+contactEmail: professional@arturfg.dev
 photo: /src/assets/images/profile/artur.webp
 photoAlt: Artur Guimarães
 languages:

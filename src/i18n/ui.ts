@@ -53,6 +53,7 @@ const pt = {
   contactText:
     'Para conversar sobre engenharia de dados, trocar experiências ou entrar em contato profissionalmente, encontre-me por aqui.',
   contactCta: 'Conectar no LinkedIn',
+  contactEmailLead: 'Me mande um e-mail em',
   footer: 'Engenharia de Dados · São Paulo, Brasil',
   source: 'Código-fonte',
   print: 'Imprimir / salvar PDF',
@@ -114,6 +115,7 @@ const en: Messages = {
   contactText:
     'To talk about data engineering, exchange ideas, or get in touch professionally, find me here.',
   contactCta: 'Connect on LinkedIn',
+  contactEmailLead: 'Send me an email at',
   footer: 'Data Engineering · São Paulo, Brazil',
   source: 'Source code',
   print: 'Print / save PDF',

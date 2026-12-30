@@ -105,7 +105,7 @@ Navegação principal compacta: Sobre, Experiência, Competências, Contato. For
 | P04 | Emissão, validade, emissor exato e situação das credenciais                   | Links como fornecidos; sem selo de validade ativa                      | Não bloqueia estrutura; verificar antes de afirmar validade |
 | P05 | Disponibilidade pública de detalhes e métrica TCS/J&J                         | Usar síntese técnica de alto nível; omitir métrica e detalhes internos | Não bloqueia lançamento com texto reduzido                  |
 | P06 | Procedência e condições de uso dos logotipos; logo da Fatec e badges ausentes | Nome textual da instituição quando imagem não liberada                 | Não bloqueia experiência funcional; ver `ASSETS.md`         |
-| P07 | E-mail a ser publicado, se desejado                                           | Usar GitHub e LinkedIn; sem telefone                                   | Não bloqueia contato                                        |
+| P07 | E-mail a ser publicado                                                        | Resolvida: professional@arturfg.dev, informado pelo titular            | Publicado em PT-BR, EN e currículo                          |
 | P08 | Publicação do Pages e certificado nativo                                      | DNS/proxy/TLS/WAF Cloudflare configurados pela CLI; workflow em fila   | Disponibilidade do conteúdo ainda não confirmada            |
 | P09 | Projetos divulgáveis                                                          | Coleção vazia e seção oculta                                           | Não bloqueia lançamento                                     |
 

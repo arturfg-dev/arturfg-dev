@@ -48,7 +48,7 @@ Três execuções por idioma e dispositivo, com configurações mobile/desktop d
 
 Relatórios completos e cada amostra: `reports/lighthouse/`; resumo em `reports/lighthouse/summary.json`. São gerados novamente no CI e guardados como artefatos de diagnóstico por sete dias, sem publicação no website. Os números são medições locais, não garantias sobre a futura hospedagem ou dispositivos reais.
 
-Orçamentos aferidos por home: aproximadamente **1,1 KiB de JavaScript gzip** (incluindo inline) e **6,5 KiB de CSS gzip**. O retrato de origem pública tem 109.716 bytes, sem EXIF/XMP; variantes servidas são menores. A fonte WOFF2 local e os assets ficam dentro dos limites do produto. A transferência inicial medida ficou abaixo de 100 KiB nos relatórios locais; consultar o relatório de cada execução para LCP/CLS e bytes exatos. INP real de campo não foi medido.
+Orçamentos aferidos por home: aproximadamente **1,1 KiB de JavaScript gzip** (incluindo inline) e **6,6 KiB de CSS gzip**. O retrato de origem pública tem 109.716 bytes, sem EXIF/XMP; variantes servidas são menores. A fonte WOFF2 local e os assets ficam dentro dos limites do produto. A transferência inicial medida ficou abaixo de 100 KiB nos relatórios locais; consultar o relatório de cada execução para LCP/CLS e bytes exatos. INP real de campo não foi medido.
 
 ## Links externos e credenciais
 
